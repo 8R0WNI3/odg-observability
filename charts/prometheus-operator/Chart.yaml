@@ -9,7 +9,7 @@ dependencies:
   #     --version <version> -d charts/
   # then update the version below.
   - name: kube-state-metrics
-    version: 8.6.0
+    version: 8.8.0
     repository: oci://ghcr.io/prometheus-community/charts
   # subchart .tgz is vendored under charts/ (committed); to bump:
   #   rm charts/perses-*.tgz

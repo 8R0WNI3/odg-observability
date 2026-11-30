@@ -1,9 +1,9 @@
 dependencies:
 - name: kube-state-metrics
   repository: oci://ghcr.io/prometheus-community/charts
-  version: 8.6.0
+  version: 8.8.0
 - name: perses
   repository: https://perses.github.io/helm-charts
   version: 0.23.3
-digest: sha256:e20df453b2ed7736c15573d05288042ea0fba7b8b544169e5825aeb42896b782
+digest: sha256:0c7d6f874cc52ad216f6a8fdea9471b47bc577e0734f2f2c2bd2967f46fea9aa
 generated: "2026-10-28T13:38:31.687858+01:00"
