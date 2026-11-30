@@ -78,11 +78,11 @@ resources:
       imageReference: registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0
   - name: perses
     type: ociImage
-    version: v0.54.0
+    version: v0.55.1
     relation: external
     access:
       type: OCIImage/v1
-      imageReference: docker.io/persesdev/perses:v0.54.0
+      imageReference: docker.io/persesdev/perses:v0.55.1
   - name: k8s-sidecar
     type: ociImage
     version: 2.13.3
