@@ -17,6 +17,6 @@ dependencies:
     alias: opentelemetry-collector-cluster
     condition: otelMetrics.enabled
   - name: metrics-operator
-    version: v1.2.1
+    version: v1.2.3
     repository: oci://ghcr.io/openmcp-project/charts
     condition: metrics-operator.enabled

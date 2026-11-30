@@ -7,6 +7,6 @@ dependencies:
   version: 0.177.0
 - name: metrics-operator
   repository: oci://ghcr.io/openmcp-project/charts
-  version: v1.2.1
-digest: sha256:865db3f5ae0b433823f4e841f0c037302b4fff49aaefe05878cf4193219de299
+  version: v1.2.3
+digest: sha256:9cff5b1419875d1ae506cdf32b058599d6f45e3f6c0f3a92e0ab6851dd066d8f
 generated: "2026-11-05T10:35:11.531619+01:00"
