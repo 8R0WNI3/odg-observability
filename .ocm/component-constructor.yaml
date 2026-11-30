@@ -64,11 +64,11 @@ resources:
       imageReference: ghcr.io/openmcp-project/images/metrics-operator:v1.2.1
   - name: alertmanager
     type: ociImage
-    version: v0.34.0
+    version: v0.35.0
     relation: external
     access:
       type: OCIImage/v1
-      imageReference: quay.io/prometheus/alertmanager:v0.34.0
+      imageReference: quay.io/prometheus/alertmanager:v0.35.0
   - name: kube-state-metrics
     type: ociImage
     version: v2.20.0
