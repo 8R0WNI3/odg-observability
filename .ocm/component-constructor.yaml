@@ -57,11 +57,11 @@ resources:
       imageReference: docker.io/otel/opentelemetry-collector-contrib:0.163.2
   - name: metrics-operator
     type: ociImage
-    version: v1.2.1
+    version: v1.2.3
     relation: external
     access:
       type: OCIImage/v1
-      imageReference: ghcr.io/openmcp-project/images/metrics-operator:v1.2.1
+      imageReference: ghcr.io/openmcp-project/images/metrics-operator:v1.2.3
   - name: alertmanager
     type: ociImage
     version: v0.34.0

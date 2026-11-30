@@ -272,7 +272,7 @@ metrics-operator:
   fullnameOverride: telemetry-metrics-operator
   image:
     repository: ghcr.io/openmcp-project/images/metrics-operator
-    tag: v1.2.1
+    tag: v1.2.3@sha256:e8b3809916111b7bb45ba9ca7d05462870369f8abe7b01b50e351f32fcff73ff
   metrics:
     service:
       enabled: true
