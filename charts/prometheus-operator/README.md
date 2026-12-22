@@ -45,6 +45,40 @@ registry/name/version assembly otherwise), and extends `values.schema.json` with
 keys. It exits non-zero if upstream's template changed shape, so bumps can't silently
 skip it.
 
+## Running next to an external OTel stack (e.g. Kyma Telemetry)
+
+If an OpenTelemetry stack already exists on the cluster, don't deploy the `telemetry` chart's collector. Only the
+metrics-operator (ODG backlog / pod gauges) is needed from it:
+
+```yaml
+# telemetry chart
+collector:
+  enabled: false                 # no DaemonSet / cluster collector / config / netpols / ServiceMonitors
+otelMetrics:
+  enabled: false                 # requires the bundled collector
+prometheus:
+  integration:
+    enabled: false
+metrics:
+  dataSink:
+    endpoint: grpc://telemetry-otlp-metrics.kyma-system.svc.cluster.local:4317   # gateway of the external stack
+
+# prometheus-operator chart
+prometheus:
+  otlp:
+    enabled: true                # Prometheus accepts OTLP at /api/v1/otlp/v1/metrics
+    allowFromNamespaces: [kyma-system]
+pvcUsageAlert:
+  enabled: false                 # KubePersistentVolumeClaimUsageHigh needs volume labels only the bundled collector provides
+odgServiceLabel: service         # pushed metrics keep `service`; scraped ones have `exported_service`
+```
+
+The external stack then has to forward its metrics to Prometheus, e.g. with a Kyma `MetricPipeline` whose OTLP/HTTP output
+points to `http://prometheus-operated.<namespace>.svc:9090` with `path: /api/v1/otlp/v1/metrics`.
+
+The `k8s-otel-overview` dashboard is source-agnostic: it uses the OTel metric names (`k8s_pod_*`, `k8s_deployment_*`), which the Kyma
+runtime input provides as well. Only `k8s_node_condition` ("Nodes Ready" panel) exists solely with the bundled collector.
+
 ## Alertmanager: Slack notifications
 
 `alertmanager.enabled=true` and `alertmanager.slack.enabled=true` route all alerts to a Slack channel via `chat.postMessage` with a bot token
